@@ -1,0 +1,29 @@
+# Master Set Binder – denný zber cien kariet. Súbor vytvorila appka; skript je v master-set-binder/prices/collect.mjs.
+# Ceny sa ukladajú do master-set-binder/prices a appka si ich pri otvorení načíta. Zber vypneš zmazaním tohto súboru.
+name: Master Set Binder – ceny
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: msb-prices
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Stiahnuť ceny
+        run: node master-set-binder/prices/collect.mjs
+      - name: Uložiť ceny
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add master-set-binder/prices
+          git diff --cached --quiet || git commit -m "Ceny kariet $(date -u +%F)"
+          git pull --rebase --autostash
+          git push
