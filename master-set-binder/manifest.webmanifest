@@ -1,0 +1,32 @@
+{
+ "name": "Master Set Binder",
+ "short_name": "Binder",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "lang": "sk",
+ "description": "Pokémon TCG master set tracker: set listy s fotkami kariet, ceny z Cardmarketu, binder a hodnota zbierky.",
+ "background_color": "#EDF0F6",
+ "theme_color": "#EDF0F6",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
